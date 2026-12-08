@@ -59,6 +59,12 @@
         <input type="email" id="ncsuEmail" name="ncsuEmail" placeholder="unity@ncsu.edu" required />
       </div>
 
+      <!-- NCSU ID -->
+      <div class="form-group">
+        <label class="field-label" for="ncsuId">NCSU ID # *</label>
+        <input type="text" id="ncsuId" name="ncsuId" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" placeholder="9-digit student ID" title="Enter your 9-digit NCSU student ID" required />
+      </div>
+
       <!-- Preferred name & pronouns -->
       <div class="form-row-2">
         <div class="form-group">
@@ -71,15 +77,18 @@
         </div>
       </div>
 
-      <!-- Year -->
+      <!-- Graduation -->
       <div class="form-group">
-        <label class="field-label">What year are you? *</label>
-        <ul class="options-list">
-          <li><label><input type="radio" name="year" value="Freshman" required /> Freshman</label></li>
-          <li><label><input type="radio" name="year" value="Sophomore" /> Sophomore</label></li>
-          <li><label><input type="radio" name="year" value="Junior" /> Junior</label></li>
-          <li><label><input type="radio" name="year" value="Senior" /> Senior</label></li>
-          <li><label><input type="radio" name="year" value="Other" /> Other</label></li>
+        <label class="field-label">When are you graduating? *</label>
+        <ul class="options-list options-grid">
+          <li><label><input type="radio" name="graduation" value="May 2027" required /> May 2027</label></li>
+          <li><label><input type="radio" name="graduation" value="December 2027" /> December 2027</label></li>
+          <li><label><input type="radio" name="graduation" value="May 2028" /> May 2028</label></li>
+          <li><label><input type="radio" name="graduation" value="December 2028" /> December 2028</label></li>
+          <li><label><input type="radio" name="graduation" value="May 2029" /> May 2029</label></li>
+          <li><label><input type="radio" name="graduation" value="December 2029" /> December 2029</label></li>
+          <li><label><input type="radio" name="graduation" value="May 2030" /> May 2030</label></li>
+          <li><label><input type="radio" name="graduation" value="December 2030" /> December 2030</label></li>
         </ul>
       </div>
 
@@ -90,6 +99,19 @@
           <li><label><input type="radio" name="major" value="Psychology" required /> Psychology</label></li>
           <li><label><input type="radio" name="major" value="Other" /> Other</label></li>
         </ul>
+        <input type="text" id="majorOther" name="majorOther" class="other-input" placeholder="Please specify your major" aria-label="Your major" hidden />
+      </div>
+
+      <!-- GPAs -->
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="psychGpa">Psychology GPA</label>
+          <input type="text" id="psychGpa" name="psychGpa" inputmode="decimal" pattern="[0-4](\.[0-9]{1,3})?" placeholder="e.g. 3.75" title="Enter a GPA such as 3.75" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="overallGpa">Overall GPA *</label>
+          <input type="text" id="overallGpa" name="overallGpa" inputmode="decimal" pattern="[0-4](\.[0-9]{1,3})?" placeholder="e.g. 3.50" title="Enter a GPA such as 3.50" required />
+        </div>
       </div>
 
       <!-- Courses -->
@@ -115,8 +137,8 @@
       <!-- CV instruction -->
       <div class="form-group">
         <p class="form-note">
-          Please email your Resume/CV to the lab director at
-          <a href="mailto:slreichi@ncsu.edu" class="link-navy">slreichi@ncsu.edu</a>
+          Please email your Resume/CV to the Squid Lab at
+          <a href="mailto:thesquidlab@ncsu.edu" class="link-navy">thesquidlab@ncsu.edu</a>
           with subject line <em>"Squid Lab Undergraduate Application"</em> *
         </p>
         <ul class="options-list">
@@ -159,6 +181,17 @@
     function toggleNav() {
       document.getElementById('navLinks').classList.toggle('open');
     }
+
+    // Show a text box for the major when "Other" is selected
+    const majorOther = document.getElementById('majorOther');
+    document.querySelectorAll('input[name="major"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        const isOther = radio.value === 'Other' && radio.checked;
+        majorOther.hidden = !isOther;
+        majorOther.required = isOther;
+        if (isOther) majorOther.focus(); else majorOther.value = '';
+      });
+    });
 
     // Show a thank-you message if redirected back after Formspree submission
     if (window.location.search.includes('submitted=true')) {

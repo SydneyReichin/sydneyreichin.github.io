@@ -1118,6 +1118,10 @@ footer { background: var(--dark-navy); }
 
 .options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
 
+.options-grid { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 48px; }
+
+.form-group .other-input { margin-top: 10px; }
+
 .options-list li label {
   display: flex;
   align-items: center;
