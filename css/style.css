@@ -279,7 +279,7 @@ footer { background: var(--dark-navy); }
 .home-news {
   background: white;
   color: var(--dark-navy);
-  width: 36%;
+  width: 46%;
   padding: 60px 52px;
   display: flex;
   flex-direction: column;
@@ -309,7 +309,9 @@ footer { background: var(--dark-navy); }
 .home-news .ann-photo {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+  object-position: top;
   border-radius: 6px;
 }
 
@@ -329,12 +331,11 @@ footer { background: var(--dark-navy); }
 
 .home-featured {
   background: var(--very-light);
-  width: 64%;
-  padding: 60px 80px;
+  width: 54%;
+  padding: 60px 64px;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  justify-content: center;
 }
 
 .home-featured h2 {
