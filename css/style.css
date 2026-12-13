@@ -306,9 +306,11 @@ footer { background: var(--dark-navy); }
   margin-bottom: -6px;
 }
 
+.home-news .btn { align-self: flex-start; }
+
 .home-news .ann-photo {
   display: block;
-  width: 100%;
+  width: 70%;
   aspect-ratio: 1.9;
   object-fit: cover;
   object-position: top;
@@ -1374,6 +1376,7 @@ footer { background: var(--dark-navy); }
   .home-split { flex-direction: column; }
   .home-news, .home-featured { width: 100%; }
   .home-news { padding: 44px 28px; }
+  .home-news .ann-photo { width: 100%; }
   .home-featured { padding: 44px 28px; }
 
   .update-body { flex-direction: column; align-items: center; }
