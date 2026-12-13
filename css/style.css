@@ -596,6 +596,18 @@ footer { background: var(--dark-navy); }
   object-position: top;
 }
 
+/* Full-width photo above the text, for group photos */
+.update-body-stacked { flex-direction: column; gap: 26px; }
+
+.update-photo-wide { width: 100%; }
+
+.update-photo-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
 .update-text { flex: 1; }
 
 .update-text h2 {
