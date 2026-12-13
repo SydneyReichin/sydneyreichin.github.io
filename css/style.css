@@ -306,6 +306,13 @@ footer { background: var(--dark-navy); }
   margin-bottom: -6px;
 }
 
+.home-news .ann-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
 .home-news .ann-title {
   font-size: 0.9rem;
   font-weight: 600;
