@@ -548,6 +548,7 @@ footer { background: var(--dark-navy); }
 
 /* ── NEWS CARD ── */
 .update-item {
+  scroll-margin-top: 100px; /* keeps a linked post clear of the fixed nav */
   background: white;
   border-radius: 6px;
   border-top: 4px solid var(--periwinkle);
@@ -632,6 +633,19 @@ footer { background: var(--dark-navy); }
   color: var(--dark-navy);
   opacity: 0.8;
 }
+
+.update-share {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--slate-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.update-share:hover { color: var(--dark-navy); }
 
 /* ══════════════════════════════
    RESEARCH PAGE
